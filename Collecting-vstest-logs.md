@@ -1,0 +1,1 @@
+See https://github.com/microsoft/vstest/blob/main/docs/diagnose.md#collect-traces-using-command-line
