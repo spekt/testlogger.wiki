@@ -87,3 +87,35 @@ Results File: /tmp/SampleTests/results/SampleTests.results.xml
 > dotnet test --logger:"xunit;LogFilePath=/tmp/SampleTests/results/{assembly}.{framework}.results.xml"
 Results File: /tmp/SampleTests/results/SampleTests.NETCoreApp31.results.xml
 ```
+
+## UseRelativeAttachmentPath
+
+Use this option to use attachment paths in test result relative to the test result file directory.
+
+```sh
+# Assume we have this directory structure of tests
+> tree
+.
+├── SampleTests
+│   ├── UnitTest1.cs
+│   └── SampleTests.csproj
+
+> cd SampleTests
+> dotnet test --logger:"xunit;LogFilePath=/tmp/SampleTests/results/mytestfile.xml;UseRelativeAttachmentPath=true"
+
+# Note the output file
+> tree
+.
+├── SampleTests
+│   ├── results
+│   │   ├── mytestfile.xml    # test result file
+│   ├── UnitTest1.cs
+│   └── SampleTests.csproj
+|   └── attachment.txt
+
+# Expected attachment path in mytestfile.xml (if UseRelativeAttachmentPath=true)
+../attachment.txt
+
+# Expected attachment path in mytestfile.xml (if UseRelativeAttachmentPath=false [default])
+/tmp/SampleTests/attachment.txt
+```
